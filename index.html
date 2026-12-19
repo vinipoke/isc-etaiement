@@ -221,7 +221,7 @@ if(typeof module!=="undefined")module.exports={CHECKLIST,newVisitData,zipStore,u
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const APPV="V1.2";
+const APPV="V1.3";
 let DB;
 function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open("isc-etaiement",1);
  r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore("visits",{keyPath:"id"});
@@ -338,18 +338,41 @@ function photoModal(p){const u=URL.createObjectURL(p.blob);const m=document.crea
  $("#pd",m).onclick=async()=>{if(!confirm("Supprimer cette photo ?"))return;await del("photos",p.id);PH=PH.filter(x=>x!==p);URL.revokeObjectURL(u);m.remove();touch();vPhotos()};
 }
 const headTxt=(u8,n)=>new TextDecoder("latin1").decode(u8.subarray(0,n));
-function vDocs(){const tot=DOCS.reduce((a,d)=>a+d.blob.size,0);
- $("#view").innerHTML=`<label class="btn primary big">＋ Ajouter des PDF<input type="file" id="pdfIn" accept="application/pdf,.pdf" multiple hidden></label>
- <p class="muted small">Les documents sont copiés dans le téléphone : consultables hors connexion. ${DOCS.length} document(s) · ${(tot/1048576).toFixed(1)} Mo</p>
- ${DOCS.map(d=>`<div class="card drow"><span class="dn">📄 ${esc(d.name)}<small>${(d.blob.size/1048576).toFixed(2)} Mo · <span class="ok">● hors connexion</span></small></span><button class="btn primary sm op" data-id="${d.id}">Ouvrir</button><button class="ib dd" data-id="${d.id}" aria-label="Supprimer">🗑</button></div>`).join("")||`<p class="muted">Ajoutez le plan d'étaiement, la note de calcul… avant de partir.</p>`}`;
- $("#pdfIn").onchange=e=>run1(async()=>{const bad=[];for(const f of e.target.files){try{
-   const buf=new Uint8Array(await f.arrayBuffer());const head=headTxt(buf,1024);
-   if(!buf.length||head.indexOf("%PDF")<0){bad.push(`${f.name} (${buf.length} octets, début « ${head.slice(0,16).replace(/[^\x20-\x7e]/g,"·")} »)`);continue}
-   const d={id:uid(),visitId:V.id,name:f.name,blob:new Blob([buf],{type:"application/pdf"})};await put("docs",d);DOCS.push(d)}
+const isMAM=u8=>headTxt(u8,64).indexOf("MSMAMARPCRYPT")>=0;
+const PROT_MSG="Document protégé par la sécurité de l'entreprise (Intune) : il ne peut pas être affiché dans cette application. Utilisez « Ouvrir dans… » puis choisissez Adobe Acrobat ou OneDrive.";
+async function shareDoc(d){const f=new File([d.blob],/\.pdf$/i.test(d.name)?d.name:d.name+".pdf",{type:"application/pdf"});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:d.name})}catch(e){if(e.name!=="AbortError")alert("Partage impossible : "+e.message)}}
+ else alert("Le partage de fichiers n'est pas disponible sur cet appareil.")}
+function openLink(d){window.open(d.url,"_blank","noopener")}
+function linkForm(){const m=document.createElement("div");m.className="modal";
+ m.innerHTML=`<div class="mbox"><div class="pad"><h4>Lien vers un document</h4>
+ <label class="f"><span>Nom du document</span><input id="ln" placeholder="Ex. Plan d'étaiement ind. B"></label>
+ <label class="f"><span>Lien OneDrive / SharePoint</span><input id="lu" type="url" placeholder="https://…" inputmode="url"></label>
+ <p class="muted small">Dans OneDrive : ⋮ du fichier › Partager › Copier le lien, puis collez-le ici. Pour le consulter sans réseau, marquez le fichier « Disponible hors connexion » dans OneDrive.</p>
+ <div class="g2"><button class="btn ghost" id="lx" type="button">Annuler</button><button class="btn primary" id="lok" type="button">Ajouter</button></div></div></div>`;
+ document.body.append(m);$("#ln",m).focus();
+ $("#lx",m).onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};
+ $("#lok",m).onclick=async()=>{const name=$("#ln",m).value.trim(),url=$("#lu",m).value.trim();
+  if(!/^https:\/\/\S+$/i.test(url)){alert("Collez un lien commençant par https://");return}
+  const d={id:uid(),visitId:V.id,kind:"link",name:name||"Document OneDrive",url};await put("docs",d);DOCS.push(d);m.remove();vDocs()}}
+function vDocs(){const files=DOCS.filter(d=>d.blob);const tot=files.reduce((a,d)=>a+d.blob.size,0);
+ $("#view").innerHTML=`<div class="g2"><label class="btn primary">＋ Fichier PDF<input type="file" id="pdfIn" accept="application/pdf,.pdf" multiple hidden></label><button class="btn ghost" id="addLink" type="button">🔗 Lien OneDrive</button></div>
+ <p class="muted small">${files.length} fichier(s) · ${(tot/1048576).toFixed(1)} Mo · ${DOCS.length-files.length} lien(s). Les fichiers sont copiés dans le téléphone. Les documents 🔒 protégés par l'entreprise s'ouvrent dans Adobe ou OneDrive.</p>
+ ${DOCS.map(d=>d.kind==="link"?`<div class="card drow"><span class="dn">🔗 ${esc(d.name)}<small>Lien OneDrive · nécessite l'appli OneDrive (hors connexion si le fichier y est marqué)</small></span><button class="btn primary sm ol" data-id="${d.id}" type="button">Ouvrir</button><button class="ib dd" data-id="${d.id}" aria-label="Supprimer" type="button">🗑</button></div>`
+ :`<div class="card drow"><span class="dn">${d.prot?"🔒":"📄"} ${esc(d.name)}<small>${(d.blob.size/1048576).toFixed(2)} Mo · ${d.prot?`<span class="red">protégé entreprise</span>`:`<span class="ok">● hors connexion</span>`}</small></span>${d.prot?"":`<button class="btn primary sm op" data-id="${d.id}" type="button">Ouvrir</button>`}<button class="btn ${d.prot?"primary":"ghost"} sm sh" data-id="${d.id}" type="button">${d.prot?"Ouvrir dans…":"↗"}</button><button class="ib dd" data-id="${d.id}" aria-label="Supprimer" type="button">🗑</button></div>`).join("")||`<p class="muted">Ajoutez le plan d'étaiement, la note de calcul… avant de partir.</p>`}`;
+ $("#addLink").onclick=linkForm;
+ $("#pdfIn").onchange=e=>run1(async()=>{const bad=[];let nprot=0;for(const f of e.target.files){try{
+   const buf=new Uint8Array(await f.arrayBuffer());const head=headTxt(buf,1024);const prot=isMAM(buf);
+   if(!buf.length||(!prot&&head.indexOf("%PDF")<0)){bad.push(`${f.name} (${buf.length} octets, début « ${head.slice(0,16).replace(/[^\x20-\x7e]/g,"·")} »)`);continue}
+   if(prot)nprot++;
+   const d={id:uid(),visitId:V.id,name:f.name,prot,blob:new Blob([buf],{type:"application/pdf"})};await put("docs",d);DOCS.push(d)}
   catch(err){bad.push(f.name+" : "+err.message)}}
-  if(bad.length)alert("Fichier non reconnu comme PDF, non ajouté :\n"+bad.join("\n")+"\n\nS'il vient de OneDrive ou Drive, téléchargez-le d'abord sur le téléphone puis ajoutez-le depuis « Téléchargements ».");
-  vDocs()});
+  vDocs();
+  if(bad.length)alert("Fichier non reconnu comme PDF, non ajouté :\n"+bad.join("\n"));
+  else if(nprot)alert(nprot+" document(s) protégé(s) par l'entreprise ajouté(s) 🔒.\nIls ne s'affichent pas dans l'application : utilisez « Ouvrir dans… » puis Adobe Acrobat.")});
  $$(".op").forEach(b=>b.onclick=()=>pdfViewer(DOCS.find(x=>x.id===b.dataset.id)));
+ $$(".sh").forEach(b=>b.onclick=()=>shareDoc(DOCS.find(x=>x.id===b.dataset.id)));
+ $$(".ol").forEach(b=>b.onclick=()=>openLink(DOCS.find(x=>x.id===b.dataset.id)));
  $$(".dd").forEach(b=>b.onclick=async()=>{if(!confirm("Retirer ce document de la visite ?"))return;await del("docs",b.dataset.id);DOCS=DOCS.filter(x=>x.id!==b.dataset.id);vDocs()});
 }
 let PDFJS=null;
@@ -373,7 +396,7 @@ async function pdfViewer(d){const m=document.createElement("div");m.className="p
    const box=document.createElement("div");box.className="pvp";box.dataset.p=i;box.style.width=w+"px";box.style.height=(w*v.height/v.width)+"px";sc.append(box);obs.observe(box)}
   sc.scrollTop=ky*sc.scrollHeight;sc.scrollLeft=kx*sc.scrollWidth};
  $$(".pvb",m).forEach(b=>b.onclick=()=>{const n=Math.max(0,Math.min(ZS.length-1,zi+ +b.dataset.z));if(n!==zi){zi=n;render()}});
- let info="";try{const buf=new Uint8Array(await d.blob.arrayBuffer());info=`${buf.length} octets · début « ${headTxt(buf,12).replace(/[^\x20-\x7e]/g,"·")} »`;
+ let info="";try{const buf=new Uint8Array(await d.blob.arrayBuffer());info=`${buf.length} octets · début « ${headTxt(buf,12).replace(/[^\x20-\x7e]/g,"·")} »`;if(isMAM(buf)){d.prot=true;put("docs",d).catch(()=>{});sc.innerHTML=`<p class="pvmsg">🔒 ${esc(PROT_MSG)}<br><br><button class="btn primary sm pvsh" type="button">Ouvrir dans…</button></p>`;$(".pvsh",m).onclick=()=>shareDoc(d);return}
   const lib=await loadPdfjs();doc=await lib.getDocument({data:buf}).promise;render()}
  catch(e){sc.innerHTML=`<p class="pvmsg">Impossible d'afficher ce PDF : ${esc(e.message)}<br><small>${esc(info)}</small><br><br>Supprimez ce document puis ajoutez-le de nouveau.</p>`}
 }
@@ -408,7 +431,8 @@ async function exportZip(){const root=baseName()+"/";const files=[];
  files.push({name:root+"01_Rapport/"+baseName()+".docx",data:await makeDocx()});
  const meta=[];for(const p of PH){const ext=(p.type.split("/")[1]||"jpg").replace("jpeg","jpg");const fn=(p.inReport?"02_Photographies/Photos_rapport/":"02_Photographies/Autres_photos/")+pname(p)+"."+ext;
   files.push({name:root+fn,data:new Uint8Array(await p.blob.arrayBuffer())});meta.push({path:fn,seq:p.seq,item:p.item,inReport:p.inReport,caption:p.caption,type:p.type,w:p.w,h:p.h,ts:p.ts})}
- const dm=[];for(const d of DOCS){const fn="03_Documents/"+d.name;files.push({name:root+fn,data:new Uint8Array(await d.blob.arrayBuffer())});dm.push({path:fn,name:d.name})}
+ const dm=[];for(const d of DOCS){if(d.kind==="link"){dm.push({kind:"link",name:d.name,url:d.url});continue}const fn="03_Documents/"+d.name;files.push({name:root+fn,data:new Uint8Array(await d.blob.arrayBuffer())});dm.push({path:fn,name:d.name,prot:!!d.prot})}
+   if(dm.some(d=>d.kind==="link"))files.push({name:root+"03_Documents/Liens_OneDrive.txt",data:dm.filter(d=>d.kind==="link").map(d=>d.name+"\r\n"+d.url).join("\r\n\r\n")});
  files.push({name:root+"04_Sauvegarde/Visite.json",data:JSON.stringify({app:"ISC-Etaiement",appVersion:APPV,visit:V,photos:meta,docs:dm},null,1)});
  await shareOrSave(new Blob([zipStore(files)],{type:"application/zip"}),baseName()+".zip");
 }
@@ -423,7 +447,7 @@ async function importZip(file){if(!file)return;run1(async()=>{const ents=unzipSt
  if(exists){for(const p of await getByVisit("photos",v.id))await del("photos",p.id);for(const d of await getByVisit("docs",v.id))await del("docs",d.id)}
  await put("visits",v);
  for(const m of S.photos){const e=ents.find(x=>x.name===root+m.path);if(e)await put("photos",{id:uid(),visitId:v.id,seq:m.seq,item:m.item,blob:new Blob([e.data],{type:m.type}),type:m.type,w:m.w,h:m.h,inReport:m.inReport,caption:m.caption,ts:m.ts})}
- for(const m of S.docs){const e=ents.find(x=>x.name===root+m.path);if(e)await put("docs",{id:uid(),visitId:v.id,name:m.name,blob:new Blob([e.data],{type:"application/pdf"})})}
+ for(const m of S.docs){if(m.kind==="link"){await put("docs",{id:uid(),visitId:v.id,kind:"link",name:m.name,url:m.url});continue}const e=ents.find(x=>x.name===root+m.path);if(e)await put("docs",{id:uid(),visitId:v.id,name:m.name,prot:!!m.prot,blob:new Blob([e.data],{type:"application/pdf"})})}
  flash("Visite importée");home()})}
 (async()=>{try{await openDB()}catch(e){document.body.innerHTML="<p style='padding:20px'>Stockage indisponible : "+esc(e.message)+"</p>";return}
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}
