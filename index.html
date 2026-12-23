@@ -97,6 +97,22 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .pbtn[hidden],.pvb[hidden],.anhint[hidden]{display:none!important}
 .anz{font-size:13px!important;width:auto!important;padding:0 8px}
 #flash:not(.on){opacity:0}
+.card{box-shadow:0 1px 3px rgba(11,34,68,.07)}.btn{border-radius:12px}.btn.primary{box-shadow:0 2px 6px rgba(0,68,136,.25)}
+.top{box-shadow:0 2px 8px rgba(11,34,68,.06)}.visit{cursor:pointer;transition:box-shadow .15s}.visit:hover{box-shadow:0 3px 10px rgba(11,34,68,.12)}
+.it{box-shadow:0 1px 2px rgba(11,34,68,.05)}.gh{border-left:4px solid var(--b)}
+.hrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hrow .btn{margin:0 0 10px}
+.exv{justify-content:space-between!important;text-align:left}
+.pvs{touch-action:pan-x pan-y}.pvin{transform-origin:0 0}.pvp{position:relative;overflow:hidden}.pvt{position:absolute;background:#fff}.pvt canvas{display:block}
+.dann{color:var(--b);font-weight:700}
+@media(min-width:900px){
+ .pad{max-width:1120px;margin:0 auto;padding:22px 28px 110px}
+ .top{padding-left:max(16px,calc((100vw - 1120px)/2 + 12px));padding-right:max(16px,calc((100vw - 1120px)/2 + 12px))}
+ .tabs{max-width:720px;left:50%;right:auto;width:100%;transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0}
+ .vlist{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.vlist .card{margin:0}
+ .grid{grid-template-columns:repeat(6,1fr)}
+ .modal{align-items:center}.mbox{border-radius:14px}
+ .home-actions{max-width:720px}
+}
 </style></head><body><div id="app"></div><div id="flash"></div><div id="busy">Préparation en cours…</div><script>
 const LOGO="data:image/png;base64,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",LOGO_W=360,LOGO_H=132;
 /* ===== ISC Contrôle Étaiement — bibliothèque (zip + docx) ===== */
@@ -191,11 +207,11 @@ const X=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g
 const BLUE="004488",RED="E03038",LB="E8EEF6",GREY="808080";
 function run(t,o={}){const rp=`<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>${o.b?"<w:b/>":""}${o.i?"<w:i/>":""}${o.c?`<w:color w:val="${o.c}"/>`:""}<w:sz w:val="${o.sz||17}"/><w:szCs w:val="${o.sz||17}"/></w:rPr>`;
  return String(t).split("\n").map((l,i)=>(i?`<w:r>${rp}<w:br/></w:r>`:"")+`<w:r>${rp}<w:t xml:space="preserve">${X(l)}</w:t></w:r>`).join("")}
-function para(runs,o={}){return `<w:p><w:pPr>${o.keep?"<w:keepNext/>":""}${o.shd?`<w:shd w:val="clear" w:color="auto" w:fill="${o.shd}"/>`:""}<w:spacing w:before="${o.sb||0}" w:after="${o.sa||0}"/>${o.al?`<w:jc w:val="${o.al}"/>`:""}</w:pPr>${runs}</w:p>`}
+function para(runs,o={}){return `<w:p><w:pPr>${o.keep?"<w:keepNext/>":""}${o.acc?`<w:pBdr><w:left w:val="single" w:sz="36" w:space="6" w:color="${o.acc}"/></w:pBdr>`:""}${o.shd?`<w:shd w:val="clear" w:color="auto" w:fill="${o.shd}"/>`:""}<w:spacing w:before="${o.sb||0}" w:after="${o.sa||0}"/>${o.al?`<w:jc w:val="${o.al}"/>`:""}</w:pPr>${runs}</w:p>`}
 function cell(content,w,o={}){return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.span?`<w:gridSpan w:val="${o.span}"/>`:""}${o.fill?`<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>`:""}<w:vAlign w:val="${o.va||"center"}"/></w:tcPr>${content||para("")}</w:tc>`}
 function row(cells,o={}){return `<w:tr><w:trPr>${o.cant?"<w:cantSplit/>":""}${o.hdr?"<w:tblHeader/>":""}${o.h?`<w:trHeight w:val="${o.h}" w:hRule="atLeast"/>`:""}</w:trPr>${cells}</w:tr>`}
-function table(cw,rows){return `<w:tbl><w:tblPr><w:tblW w:w="${cw.reduce((a,b)=>a+b,0)}" w:type="dxa"/><w:tblBorders>${["top","left","bottom","right","insideH","insideV"].map(s=>`<w:${s} w:val="single" w:sz="4" w:space="0" w:color="A6B4C8"/>`).join("")}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="30" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="30" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${cw.map(w=>`<w:gridCol w:w="${w}"/>`).join("")}</w:tblGrid>${rows.join("")}</w:tbl>`}
-function band(t){return para(run(" "+t,{b:true,c:"FFFFFF",sz:19}),{shd:BLUE,sb:160,sa:60,keep:true})}
+function table(cw,rows){return `<w:tbl><w:tblPr><w:tblW w:w="${cw.reduce((a,b)=>a+b,0)}" w:type="dxa"/><w:tblBorders>${["top","left","bottom","right","insideH","insideV"].map(s=>`<w:${s} w:val="single" w:sz="4" w:space="0" w:color="C5D0DE"/>`).join("")}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="45" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="45" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${cw.map(w=>`<w:gridCol w:w="${w}"/>`).join("")}</w:tblGrid>${rows.join("")}</w:tbl>`}
+function band(t){return para(run(t,{b:true,c:"FFFFFF",sz:19}),{shd:BLUE,acc:RED,sb:220,sa:80,keep:true})}
 function img(rid,id,wEmu,hEmu){return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${wEmu}" cy="${hEmu}"/><wp:docPr id="${id}" name="Image ${id}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${id}" name="img${id}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${wEmu}" cy="${hEmu}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`}
 const BOX=on=>on?"☒":"☐";
 function buildDocx(v,photos,logo,sig){
@@ -218,16 +234,16 @@ function buildDocx(v,photos,logo,sig){
  const DW=[2700,3866,1000,2900];
  B.push(band("DOCUMENTS DE RÉFÉRENCE"),table(DW,[row(["Document de référence","N° / Titre","Indice","Observation"].map((h,i)=>cell(para(run(h,{b:true,c:BLUE})),DW[i],{fill:LB})).join("")),
   ...v.docsRef.map(d=>row(cell(para(run(d.nom)),DW[0])+cell(para(run(d.num)),DW[1])+cell(para(run(d.ind)),DW[2])+cell(para(run(d.obs)),DW[3]),{h:300}))]));
- B.push(band("POINTS DE CONTRÔLE"),para(run("Légende :  ",{b:true,sz:15})+run("C",{b:true,sz:15})+run(" Conforme   ",{sz:15})+run("NC",{b:true,sz:15})+run(" Non conforme   ",{sz:15})+run("SO",{b:true,sz:15})+run(" Sans objet   ",{sz:15})+run("NV",{b:true,sz:15})+run(" Non vérifié   ",{sz:15})+run("★",{b:true,c:RED,sz:15})+run(" Point prioritaire",{sz:15}),{sa:60}));
+ B.push(band("POINTS DE CONTRÔLE"),para(run("Légende :  ",{b:true,sz:15})+run("C",{b:true,sz:15})+run(" Conforme   ",{sz:15})+run("NC",{b:true,sz:15})+run(" Non conforme   ",{sz:15})+run("SO",{b:true,sz:15})+run(" Sans objet   ",{sz:15})+run("NV",{b:true,sz:15})+run(" Non vérifié   ",{sz:15}),{sa:60}));
  const CW=[520,5146,430,430,430,430,3080];
  const rows=[row(["N°","Point de contrôle","C","NC","SO","NV","Observations / n° photo"].map((h,i)=>cell(para(run(h,{b:true,c:"FFFFFF",sz:15}),{al:i>1&&i<6?"center":undefined}),CW[i],{fill:BLUE})).join(""),{hdr:true})];
  const phRef=n=>photos.filter(p=>p.item===n).map(p=>p.file.replace(/\.jpg$/i,""));
  CHECKLIST.forEach((g,gi)=>{const its=v.items.filter(x=>x.g===gi&&!x.h);if(!its.length)return;
   rows.push(row(cell(para(run(g.g,{b:true,c:BLUE,sz:16}),{keep:true}),W,{span:7,fill:LB}),{cant:true}));
   its.forEach(x=>{const ref=phRef(x.n);const obs=[x.c,ref.length?"Photo : "+ref.join(", "):""].filter(Boolean).join("\n");
-   rows.push(row(cell(para(run(x.n,{b:true})),CW[0])+cell(para((x.s?run("★ ",{b:true,c:RED}):"")+run(x.t)),CW[1])+
+   rows.push(row(cell(para(run(x.n,{b:true})),CW[0])+cell(para(run(x.t)),CW[1])+
     ["C","NC","SO","NV"].map((k,i)=>cell(para(run(BOX(x.r===k),{sz:20,b:x.r===k,c:x.r===k?(k==="NC"?RED:BLUE):undefined}),{al:"center"}),CW[2+i])).join("")+
-    cell(para(run(obs,{sz:15,c:x.r==="NC"?RED:undefined})),CW[6]),{cant:true,h:300}))})});
+    cell(para(run(obs,{sz:15})),CW[6]),{cant:true,h:300}))})});
  B.push(table(CW,rows));
  B.push(band("SCHÉMAS / PHOTOS"));
  const sel=photos.filter(p=>p.inReport);
@@ -260,7 +276,7 @@ if(typeof module!=="undefined")module.exports={CHECKLIST,newVisitData,zipStore,u
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const APPV="V1.5.2";
+const APPV="V1.6";
 let DB;
 function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open("isc-etaiement",1);
  r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore("visits",{keyPath:"id"});
@@ -282,18 +298,17 @@ async function home(){V=null;const vs=(await getAll("visits")).sort((a,b)=>b.upd
  let est="";try{const e=await navigator.storage.estimate();est=`Stockage utilisé : ${(e.usage/1048576).toFixed(0)} Mo`}catch{}
  $("#app").innerHTML=`<header class="top"><img src="${LOGO}" alt="ISC" class="logo"><div><div class="ttl">Contrôle d'étaiement</div><div class="sub">Fiche FO-ISC · ${APPV}</div></div></header>
  <main class="pad"><button class="btn primary big" id="new">＋ Nouvelle visite</button>
-  <label class="btn big ghost">⇪ Importer une visite (.zip)<input type="file" id="imp" accept=".zip,application/zip" hidden></label>
-  <button class="btn big ghost" id="sync" type="button">🔄 Synchroniser (OneDrive)</button>
-  <h3 class="h">Visites (${vs.length})</h3>
+  <div class="hrow"><label class="btn big ghost">📥 Importer une visite<input type="file" id="imp" accept=".zip,application/zip" hidden></label><button class="btn big ghost" id="exp" type="button">📤 Exporter une visite</button></div>
+  <h3 class="h">Visites (${vs.length})</h3><div class="vlist">
   ${vs.length?vs.map(v=>{const p=progress(v),s=STATUS[v.status]||STATUS.encours,I=v.ident;return `<div class="card visit" data-id="${v.id}">
    <div class="vrow"><b>${esc(I.chantier||"Chantier ?")}</b><span class="chip" style="background:${s[1]}">${s[0]}</span></div>
    <div class="muted">${esc([I.ouvrage,I.zone,I.niveau&&I.niveau+" NGF"].filter(Boolean).join(" · ")||"—")}</div>
    <div class="vrow muted"><span>${fmtDate(I.date)}</span><span>${p.done}/${p.tot} points</span></div>
    <div class="bar"><i style="width:${p.pct}%"></i></div>
-   <div class="vrow"><button class="lnk dup" data-id="${v.id}">Dupliquer</button><button class="lnk red delv" data-id="${v.id}">Supprimer</button></div></div>`}).join(""):`<p class="muted">Aucune visite. Créez-en une avant de partir sur site.</p>`}
+   <div class="vrow"><button class="lnk dup" data-id="${v.id}">Dupliquer</button><button class="lnk red delv" data-id="${v.id}">Supprimer</button></div></div>`}).join(""):`<p class="muted">Aucune visite. Créez-en une avant de partir sur site.</p>`}</div>
   <p class="muted small">${est}</p></main>`;
  $("#new").onclick=async()=>{const v=newVisitData();v.id=uid();await put("visits",v);openVisit(v.id,"infos")};
- $("#imp").onchange=e=>importZip(e.target.files[0]);$("#sync").onclick=syncSheet;
+ $("#imp").onchange=e=>importZip(e.target.files[0]);$("#exp").onclick=()=>exportSheet(vs);
  $$(".visit").forEach(c=>c.onclick=e=>{if(e.target.closest("button"))return;openVisit(c.dataset.id)});
  $$(".delv").forEach(b=>b.onclick=async()=>{if(!confirm("Supprimer définitivement cette visite, ses photos et ses documents ?"))return;const id=b.dataset.id;
   for(const p of await getByVisit("photos",id))await del("photos",p.id);for(const d of await getByVisit("docs",id))await del("docs",d.id);await del("visits",id);home()});
@@ -328,7 +343,7 @@ function vInfos(){const I=V.ident;
 }
 const RES=[["C","Conforme"],["NC","Non conforme"],["SO","Sans objet"],["NV","Non vérifié"]];
 function vCtrl(){const nh=V.items.filter(x=>x.h).length;
- $("#view").innerHTML=`<div class="legend"><b>C</b> Conforme · <b>NC</b> Non conforme · <b>SO</b> Sans objet · <b>NV</b> Non vérifié · <b class="red">★</b> prioritaire</div>
+ $("#view").innerHTML=`<div class="legend"><b>C</b> Conforme · <b>NC</b> Non conforme · <b>SO</b> Sans objet · <b>NV</b> Non vérifié</div>
  ${CHECKLIST.map((g,gi)=>{const its=V.items.filter(x=>x.g===gi&&(showHidden||!x.h));const all=V.items.filter(x=>x.g===gi&&!x.h);const done=all.filter(x=>x.r).length;const nc=all.filter(x=>x.r==="NC").length;const op=openGroups.has(gi);
   return `<section class="grp"><button class="gh ${op?"op":""}" data-g="${gi}"><span>${g.g}</span><span class="gs">${nc?`<i class="nc">${nc} NC</i>`:""}${done}/${all.length} ${op?"▴":"▾"}</span></button>
   ${op?`<div>${its.map(itemCard).join("")}${gi===7?`<div class="add"><input id="newpt" placeholder="Intitulé du contrôle complémentaire"><button class="btn primary" id="addpt">Ajouter</button></div>`:""}</div>`:""}</section>`}).join("")}
@@ -340,7 +355,7 @@ function vCtrl(){const nh=V.items.filter(x=>x.h).length;
  bindItems();
 }
 function itemCard(x){const np=PH.filter(p=>p.item===x.n).length;
- return `<div class="it ${x.h?"hid":""} ${x.r==="NC"?"isnc":""}" data-n="${x.n}"><div class="itt"><b class="num">${x.n}</b>${x.s?`<b class="red">★</b>`:""}<span>${esc(x.t)}</span></div>
+ return `<div class="it ${x.h?"hid":""} ${x.r==="NC"?"isnc":""}" data-n="${x.n}"><div class="itt"><b class="num">${x.n}</b><span>${esc(x.t)}</span></div>
  ${x.h?`<button class="lnk unh">Réafficher ce point</button>`:`<div class="rr">${RES.map(([k,a])=>`<button class="rb r${k} ${x.r===k?"on":""}" data-r="${k}" aria-label="${a}" aria-pressed="${x.r===k}">${k}</button>`).join("")}
  <button class="ib cm ${x.c?"has":""}" aria-label="Commentaire">💬</button><button class="ib ph" aria-label="Photo">📷${np?`<sup>${np}</sup>`:""}</button><button class="ib mo" aria-label="${x.custom?"Supprimer":"Masquer"}">${x.custom?"🗑":"⊘"}</button></div>
  <textarea class="com" rows="2" placeholder="${x.r==="NC"?"Décrire l'anomalie (obligatoire pour une NC)":"Observation…"}" style="${x.c||x.r==="NC"?"":"display:none"}">${esc(x.c)}</textarea>`}</div>`}
@@ -441,9 +456,9 @@ function askText(title,val){return new Promise(res=>{const m=document.createElem
  document.body.append(m);const ta=$("#atx",m);ta.focus();ta.select();
  const done=v=>{m.remove();res(v)};$("#atc",m).onclick=()=>done(null);$("#ato",m).onclick=()=>done(ta.value.trim());
  ta.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();done(ta.value.trim())}if(e.key==="Escape")done(null)})})}
-async function annotate(p){const bmp=await createImageBitmap(p.orig||p.blob);const k=Math.min(1,2000/Math.max(bmp.width,bmp.height));const W=Math.round(bmp.width*k),H=Math.round(bmp.height*k),M=Math.max(W,H);
+async function annotate(p,opt){const bmp=opt?opt.bmp:await createImageBitmap(p.orig||p.blob);const k=Math.min(1,(opt&&opt.max||2000)/Math.max(bmp.width,bmp.height));const W=Math.round(bmp.width*k),H=Math.round(bmp.height*k),M=Math.max(W,H);
  const m=document.createElement("div");m.className="pv aned1";
- m.innerHTML=`<div class="pvbar"><button class="ico anx" type="button" aria-label="Quitter">‹</button><span class="pvn">Annoter ${pname(p)}</span><button class="pvb anz" type="button" title="Revenir à 100 %" hidden>1:1</button><button class="pvb anu" type="button" aria-label="Annuler l'action" title="Annuler (Ctrl+Z)">↶</button><button class="pvb anr" type="button" aria-label="Rétablir" title="Rétablir (Ctrl+Y)">↷</button><button class="pvb ans" type="button" aria-label="Enregistrer" title="Enregistrer">✓</button></div>
+ m.innerHTML=`<div class="pvbar"><button class="ico anx" type="button" aria-label="Quitter">‹</button><span class="pvn">Annoter ${opt?esc(opt.title):pname(p)}</span><button class="pvb anz" type="button" title="Revenir à 100 %" hidden>1:1</button><button class="pvb anu" type="button" aria-label="Annuler l'action" title="Annuler (Ctrl+Z)">↶</button><button class="pvb anr" type="button" aria-label="Rétablir" title="Rétablir (Ctrl+Y)">↷</button><button class="pvb ans" type="button" aria-label="Enregistrer" title="Enregistrer">✓</button></div>
  <div class="anwrap"><canvas class="ancv"></canvas></div>
  <div class="anhint" hidden></div>
  <div class="anprops"><button type="button" class="pbtn pcol" title="Couleur" aria-label="Couleur"><i></i></button><button type="button" class="pbtn pw" title="Épaisseur du trait" aria-label="Épaisseur du trait"><b></b></button><button type="button" class="pbtn pfs" title="Taille du texte" aria-label="Taille du texte">A</button><button type="button" class="pbtn pfill" title="Remplissage" aria-label="Remplissage"></button>
@@ -452,7 +467,7 @@ async function annotate(p){const bmp=await createImageBitmap(p.orig||p.blob);con
  <div class="apop" hidden></div>`;
  document.body.append(m);document.body.style.overflow="hidden";
  const cv=$(".ancv",m),wrap=$(".anwrap",m),pop=$(".apop",m);cv.width=W;cv.height=H;const cx=cv.getContext("2d");
- const shapes=JSON.parse(JSON.stringify(p.shapes||[]));
+ const shapes=JSON.parse(JSON.stringify((opt?opt.shapes:p.shapes)||[]));
  let tool="arrow",shapeKind="rect",col="#E03038",wi=1,fi=1,fill="hatch",op=.75,cur=null,sel=-1,drag=null,saved=JSON.stringify(shapes);
  let z=1,tx=0,ty=0,pinch=null,pan=null,ignore=false;const pts=new Map();
  const hist=[saved];let hi=0;
@@ -554,9 +569,10 @@ async function annotate(p){const bmp=await createImageBitmap(p.orig||p.blob);con
   else if(k==="delete"||k==="backspace"){if(sel>=0){e.preventDefault();delSel()}}else if(k==="escape"){cur=null;sel=-1;closePop();ui();redraw()}else if(k==="enter"&&cur&&cur.open)finishPoly()};
  document.addEventListener("keydown",key);
  const onRs=()=>{z=1;applyZ();redraw()};window.addEventListener("resize",onRs);
- const quit=()=>{document.removeEventListener("keydown",key);window.removeEventListener("resize",onRs);bmp.close&&bmp.close();m.remove();document.body.style.overflow=""};
+ const quit=()=>{document.removeEventListener("keydown",key);window.removeEventListener("resize",onRs);bmp.close&&bmp.close();m.remove();document.body.style.overflow=opt?"hidden":""};
  $(".anx",m).onclick=()=>{if(JSON.stringify(shapes)!==saved&&!confirm("Quitter sans enregistrer les annotations ?"))return;quit()};
  $(".ans",m).onclick=()=>run1(async()=>{if(cur&&cur.open)finishPoly();cur=null;sel=-1;
+  if(opt){const out=shapes.length?JSON.parse(JSON.stringify(shapes)):null;quit();await opt.save(out);return}
   if(!shapes.length){await restoreOrig(p);quit();vPhotos();return}
   redraw(false);const b=await new Promise(r=>cv.toBlob(r,"image/jpeg",0.9));
   if(!p.orig){p.orig=p.blob;p.otype=p.type}p.blob=b;p.type="image/jpeg";p.w=W;p.h=H;p.shapes=JSON.parse(JSON.stringify(shapes));await put("photos",p);touch();quit();vPhotos();flash("Annotations enregistrées")});
@@ -604,7 +620,7 @@ function vDocs(){const files=DOCS.filter(d=>d.blob);const tot=files.reduce((a,d)
  $("#view").innerHTML=`<div class="g2"><label class="btn primary">＋ Fichier PDF<input type="file" id="pdfIn" accept="application/pdf,.pdf" multiple hidden></label><button class="btn ghost" id="addLink" type="button">🔗 Lien OneDrive</button></div>
  <p class="muted small">${files.length} fichier(s) · ${(tot/1048576).toFixed(1)} Mo · ${DOCS.length-files.length} lien(s). Les fichiers sont copiés dans le téléphone. Les documents 🔒 protégés par l'entreprise s'ouvrent dans Adobe ou OneDrive.</p>
  ${DOCS.map(d=>d.kind==="link"?`<div class="card drow"><span class="dn">🔗 ${esc(d.name)}<small>Lien OneDrive · nécessite l'appli OneDrive (hors connexion si le fichier y est marqué)</small></span><button class="btn primary sm ol" data-id="${d.id}" type="button">Ouvrir</button><button class="ib dd" data-id="${d.id}" aria-label="Supprimer" type="button">🗑</button></div>`
- :`<div class="card drow"><span class="dn">${d.prot?"🔒":"📄"} ${esc(d.name)}<small>${(d.blob.size/1048576).toFixed(2)} Mo · ${d.prot?`<span class="red">protégé entreprise</span>`:`<span class="ok">● hors connexion</span>`}</small></span>${d.prot?"":`<button class="btn primary sm op" data-id="${d.id}" type="button">Ouvrir</button>`}<button class="btn ${d.prot?"primary":"ghost"} sm sh" data-id="${d.id}" type="button">${d.prot?"Ouvrir dans…":"↗"}</button><button class="ib dd" data-id="${d.id}" aria-label="Supprimer" type="button">🗑</button></div>`).join("")||`<p class="muted">Ajoutez le plan d'étaiement, la note de calcul… avant de partir.</p>`}`;
+ :`<div class="card drow"><span class="dn">${d.prot?"🔒":"📄"} ${esc(d.name)}<small>${(d.blob.size/1048576).toFixed(2)} Mo · ${d.ann&&Object.keys(d.ann).length?`<span class="dann">✏️ ${Object.keys(d.ann).length} page(s) annotée(s)</span> · `:""}${d.prot?`<span class="red">protégé entreprise</span>`:`<span class="ok">● hors connexion</span>`}</small></span>${d.prot?"":`<button class="btn primary sm op" data-id="${d.id}" type="button">Ouvrir</button>`}<button class="btn ${d.prot?"primary":"ghost"} sm sh" data-id="${d.id}" type="button">${d.prot?"Ouvrir dans…":"↗"}</button><button class="ib dd" data-id="${d.id}" aria-label="Supprimer" type="button">🗑</button></div>`).join("")||`<p class="muted">Ajoutez le plan d'étaiement, la note de calcul… avant de partir.</p>`}`;
  $("#addLink").onclick=linkForm;
  $("#pdfIn").onchange=e=>run1(async()=>{const bad=[];let nprot=0;for(const f of e.target.files){try{
    const buf=new Uint8Array(await f.arrayBuffer());const head=headTxt(buf,1024);const prot=isMAM(buf);
@@ -622,33 +638,65 @@ function vDocs(){const files=DOCS.filter(d=>d.blob);const tot=files.reduce((a,d)
 }
 let PDFJS=null;
 async function loadPdfjs(){if(!PDFJS){PDFJS=await import("./pdf.min.mjs");PDFJS.GlobalWorkerOptions.workerSrc="./pdf.worker.min.mjs"}return PDFJS}
+async function pageCanvas(pd,n,max,shapes){const pg=await pd.getPage(n);const v1=pg.getViewport({scale:1});const vp=pg.getViewport({scale:max/Math.max(v1.width,v1.height)});
+ const cv=document.createElement("canvas");cv.width=Math.floor(vp.width);cv.height=Math.floor(vp.height);const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);
+ await pg.render({canvasContext:cx,viewport:vp,canvas:cv}).promise;if(shapes)shapes.forEach(a=>anDraw(cx,a,cv.width,cv.height));return cv}
 async function pdfViewer(d){const m=document.createElement("div");m.className="pv";
- m.innerHTML=`<div class="pvbar"><button class="ico pvx" aria-label="Fermer">‹</button><span class="pvn">${esc(d.name)}</span><button class="pvb" data-z="-1" aria-label="Dézoomer">−</button><span class="pvz">100%</span><button class="pvb" data-z="1" aria-label="Zoomer">+</button></div><div class="pvs"><p class="pvmsg">Ouverture…</p></div>`;
+ m.innerHTML=`<div class="pvbar"><button class="ico pvx" type="button" aria-label="Fermer">‹</button><span class="pvn">${esc(d.name)}</span><button class="pvb pva" type="button" title="Annoter la page affichée" aria-label="Annoter la page affichée" disabled>✏️</button><button class="pvb" type="button" data-z="-1" aria-label="Dézoomer">−</button><span class="pvz">100%</span><button class="pvb" type="button" data-z="1" aria-label="Zoomer">+</button></div><div class="pvs"><div class="pvin"><p class="pvmsg">Ouverture…</p></div></div>`;
  document.body.append(m);document.body.style.overflow="hidden";
- const sc=$(".pvs",m);const ZS=[1,1.5,2,3,4,6];let zi=0,doc=null,obs=null,gen=0;
- const close=()=>{gen++;obs&&obs.disconnect();doc&&doc.destroy();m.remove();document.body.style.overflow=""};
+ const sc=$(".pvs",m),inn=$(".pvin",m),ZMAX=10,TILE=512,DPR=Math.min(window.devicePixelRatio||1,3);
+ let Z=1,doc=null,gen=0,pobs=null,tobs=null,ratios=[],queue=Promise.resolve();
+ const enqueue=fn=>(queue=queue.then(fn).catch(()=>{}));
+ const baseW=()=>Math.max(100,sc.clientWidth-16);
+ const close=()=>{gen++;pobs&&pobs.disconnect();tobs&&tobs.disconnect();window.removeEventListener("resize",onRs);doc&&doc.destroy();m.remove();document.body.style.overflow=""};
  $(".pvx",m).onclick=close;
- const render=async()=>{const g=++gen;obs&&obs.disconnect();const ky=sc.scrollTop/(sc.scrollHeight||1),kx=sc.scrollLeft/(sc.scrollWidth||1);
-  sc.innerHTML="";$(".pvz",m).textContent=Math.round(ZS[zi]*100)+"%";
-  const baseW=sc.clientWidth-16,dpr=Math.min(window.devicePixelRatio||1,2);
-  obs=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting||e.target.dataset.done)return;e.target.dataset.done=1;
-   try{const pg=await doc.getPage(+e.target.dataset.p);if(g!==gen)return;const v1=pg.getViewport({scale:1});
-   const cssW=baseW*ZS[zi];let px=cssW/v1.width*dpr;const maxPx=16e6;if(v1.width*v1.height*px*px>maxPx)px=Math.sqrt(maxPx/(v1.width*v1.height));
-   const vp=pg.getViewport({scale:px});const cv=document.createElement("canvas");cv.width=Math.floor(vp.width);cv.height=Math.floor(vp.height);
-   cv.style.width=cssW+"px";cv.style.height=(cssW*v1.height/v1.width)+"px";e.target.innerHTML="";e.target.append(cv);
-   await pg.render({canvasContext:cv.getContext("2d"),viewport:vp,canvas:cv}).promise}catch(err){if(g===gen)e.target.textContent="Erreur d'affichage de la page"}}),{root:sc,rootMargin:"600px"});
-  for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);if(g!==gen)return;const v=pg.getViewport({scale:1});const w=baseW*ZS[zi];
-   const box=document.createElement("div");box.className="pvp";box.dataset.p=i;box.style.width=w+"px";box.style.height=(w*v.height/v.width)+"px";sc.append(box);obs.observe(box)}
-  sc.scrollTop=ky*sc.scrollHeight;sc.scrollLeft=kx*sc.scrollWidth};
- $$(".pvb",m).forEach(b=>b.onclick=()=>{const n=Math.max(0,Math.min(ZS.length-1,zi+ +b.dataset.z));if(n!==zi){zi=n;render()}});
- let info="";try{const buf=new Uint8Array(await d.blob.arrayBuffer());info=`${buf.length} octets · début « ${headTxt(buf,12).replace(/[^\x20-\x7e]/g,"·")} »`;if(isMAM(buf)){d.prot=true;put("docs",d).catch(()=>{});sc.innerHTML=`<p class="pvmsg">🔒 ${esc(PROT_MSG)}<br><br><button class="btn primary sm pvsh" type="button">Ouvrir dans…</button></p>`;$(".pvsh",m).onclick=()=>shareDoc(d);return}
-  const lib=await loadPdfjs();doc=await lib.getDocument({data:buf}).promise;render()}
- catch(e){sc.innerHTML=`<p class="pvmsg">Impossible d'afficher ce PDF : ${esc(e.message)}<br><small>${esc(info)}</small><br><br>Supprimez ce document puis ajoutez-le de nouveau.</p>`}
+ const renderTile=(t,g)=>enqueue(async()=>{if(g!==gen||!t.isConnected||t.dataset.vis!=="1"||t.dataset.done)return;
+  const n=+t.dataset.p,pg=await doc.getPage(n);if(g!==gen)return;const v1=pg.getViewport({scale:1});
+  const cssW=Math.floor(baseW()*Z),s=cssW/v1.width*DPR,x=+t.dataset.x,y=+t.dataset.y,w=+t.dataset.w,h=+t.dataset.h;
+  const cv=document.createElement("canvas");cv.width=Math.ceil(w*DPR);cv.height=Math.ceil(h*DPR);cv.style.width=w+"px";cv.style.height=h+"px";
+  const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);
+  await pg.render({canvasContext:cx,viewport:pg.getViewport({scale:s}),canvas:cv,transform:[1,0,0,1,-x*DPR,-y*DPR]}).promise;
+  const sh=d.ann&&d.ann[n];if(sh&&sh.length){const PW=cssW*DPR;cx.setTransform(1,0,0,1,-x*DPR,-y*DPR);sh.forEach(a=>anDraw(cx,a,PW,PW*v1.height/v1.width));cx.setTransform(1,0,0,1,0,0)}
+  if(g!==gen||t.dataset.vis!=="1")return;t.innerHTML="";t.append(cv);t.dataset.done=1});
+ function render(anchor){const g=++gen;pobs&&pobs.disconnect();tobs&&tobs.disconnect();
+  const cssW=Math.floor(baseW()*Z);$(".pvz",m).textContent=Math.round(Z*100)+"%";inn.style.transform="";inn.innerHTML="";
+  tobs=new IntersectionObserver(es=>es.forEach(e=>{const t=e.target;if(e.isIntersecting){t.dataset.vis="1";renderTile(t,g)}else{t.dataset.vis="0";if(t.dataset.done){delete t.dataset.done;t.innerHTML=""}}}),{root:sc,rootMargin:"300px"});
+  pobs=new IntersectionObserver(es=>es.forEach(e=>{const box=e.target;if(!e.isIntersecting||box.dataset.tiled)return;box.dataset.tiled=1;const W=cssW,H=+box.dataset.h;
+   for(let y=0;y<H;y+=TILE)for(let x=0;x<W;x+=TILE){const t=document.createElement("div"),w=Math.min(TILE,W-x),h=Math.min(TILE,H-y);t.className="pvt";
+    Object.assign(t.dataset,{p:box.dataset.p,x,y,w,h});t.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;box.append(t);tobs.observe(t)}}),{root:sc,rootMargin:"800px"});
+  ratios.forEach((r,i)=>{const box=document.createElement("div"),h=Math.round(cssW*r);box.className="pvp";box.dataset.p=i+1;box.dataset.h=h;box.style.width=cssW+"px";box.style.height=h+"px";inn.append(box);pobs.observe(box)});
+  if(anchor){sc.scrollLeft=anchor.x*Z-anchor.vx;sc.scrollTop=anchor.y*Z-anchor.vy}}
+ const anchorAt=(vx,vy)=>({x:(sc.scrollLeft+vx)/Z,y:(sc.scrollTop+vy)/Z,vx,vy});
+ function setZ(nz,vx,vy){nz=Math.max(1,Math.min(ZMAX,nz));if(Math.abs(nz-Z)<1e-3)return;if(vx==null){vx=sc.clientWidth/2;vy=sc.clientHeight/2}const a=anchorAt(vx,vy);Z=nz;render(a)}
+ $$(".pvb[data-z]",m).forEach(b=>b.onclick=()=>doc&&setZ(+b.dataset.z>0?Z*1.5:Z/1.5));
+ const onRs=()=>{if(doc)render(anchorAt(0,0))};window.addEventListener("resize",onRs);
+ /* PC : Ctrl + molette */
+ sc.addEventListener("wheel",e=>{if(!e.ctrlKey||!doc)return;e.preventDefault();const r=sc.getBoundingClientRect();setZ(Z*(e.deltaY<0?1.25:1/1.25),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+ /* Téléphone : pincement à deux doigts, rendu net à la fin du geste */
+ let pin=null;const dist=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+ sc.addEventListener("touchstart",e=>{if(e.touches.length!==2||!doc)return;e.preventDefault();const[a,b]=e.touches,r=sc.getBoundingClientRect();
+  const vx=(a.clientX+b.clientX)/2-r.left,vy=(a.clientY+b.clientY)/2-r.top;pin={d0:dist(a,b),vx,vy,k:1};inn.style.transformOrigin=`${sc.scrollLeft+vx-8}px ${sc.scrollTop+vy-8}px`},{passive:false});
+ sc.addEventListener("touchmove",e=>{if(!pin||e.touches.length<2)return;e.preventDefault();pin.k=Math.max(1/Z,Math.min(ZMAX/Z,dist(e.touches[0],e.touches[1])/pin.d0));inn.style.transform=`scale(${pin.k})`},{passive:false});
+ const tend=e=>{if(!pin||e.touches.length>=2)return;const p=pin;pin=null;if(Math.abs(p.k-1)<0.03){inn.style.transform="";return}const a=anchorAt(p.vx,p.vy);Z=Math.max(1,Math.min(ZMAX,Z*p.k));render(a)};
+ sc.addEventListener("touchend",tend);sc.addEventListener("touchcancel",tend);
+ /* Annotation de la page affichée */
+ $(".pva",m).onclick=()=>{if(!doc)return;const r=sc.getBoundingClientRect(),mid=r.top+r.height/2;let n=1;
+  for(const b of $$(".pvp",inn)){const br=b.getBoundingClientRect();if(br.bottom>=Math.min(mid,r.top+40)){n=+b.dataset.p;if(br.top<=mid)break;break}}
+  run1(async()=>{const cv=await pageCanvas(doc,n,3000,null);const keep=anchorAt(0,0);
+   annotate(null,{bmp:cv,max:3000,title:`${d.name} · page ${n}`,shapes:d.ann&&d.ann[n],save:async sh=>{const a={...(d.ann||{})};if(sh)a[n]=sh;else delete a[n];
+    if(Object.keys(a).length)d.ann=a;else delete d.ann;await put("docs",d);flash(sh?"Annotations enregistrées":"Annotations supprimées");render(keep)}})})};
+ let info="";try{const buf=new Uint8Array(await d.blob.arrayBuffer());info=`${buf.length} octets · début « ${headTxt(buf,12).replace(/[^\x20-\x7e]/g,"·")} »`;
+  if(isMAM(buf)){d.prot=true;put("docs",d).catch(()=>{});inn.innerHTML=`<p class="pvmsg">🔒 ${esc(PROT_MSG)}<br><br><button class="btn primary sm pvsh" type="button">Ouvrir dans…</button></p>`;$(".pvsh",m).onclick=()=>shareDoc(d);return}
+  const lib=await loadPdfjs();doc=await lib.getDocument({data:buf}).promise;
+  for(let i=1;i<=doc.numPages;i++){const v=(await doc.getPage(i)).getViewport({scale:1});ratios.push(v.height/v.width)}
+  $(".pva",m).disabled=false;render()}
+ catch(e){inn.innerHTML=`<p class="pvmsg">Impossible d'afficher ce PDF : ${esc(e.message)}<br><small>${esc(info)}</small><br><br>Supprimez ce document puis ajoutez-le de nouveau.</p>`}
 }
+
 function vRapport(){const it=V.items.filter(x=>!x.h);const c=k=>it.filter(x=>x.r===k).length;const vide=it.filter(x=>!x.r);
  const ncs=it.filter(x=>x.r==="NC");const prio=it.filter(x=>x.s&&(!x.r||x.r==="NV"));const ncSans=ncs.filter(x=>!x.c.trim());
  $("#view").innerHTML=`<div class="card"><h4>Synthèse</h4><div class="stats"><span class="sC">${c("C")}<small>C</small></span><span class="sNC">${c("NC")}<small>NC</small></span><span class="sSO">${c("SO")}<small>SO</small></span><span class="sNV">${c("NV")}<small>NV</small></span><span class="sE">${vide.length}<small>vides</small></span></div>
- ${prio.length?`<p class="warn">★ ${prio.length} point(s) prioritaire(s) non vérifié(s) : ${prio.map(x=>x.n).join(", ")}</p>`:""}
+ ${prio.length?`<p class="warn">${prio.length} point(s) important(s) non vérifié(s) : ${prio.map(x=>x.n).join(", ")}</p>`:""}
  ${ncSans.length?`<p class="warn">NC sans description : ${ncSans.map(x=>x.n).join(", ")}</p>`:""}
  ${ncs.length?`<div class="nclist">${ncs.map(x=>`<div><b>${x.n}</b> ${esc(x.t)}<br><i>${esc(x.c||"—")}</i></div>`).join("")}</div>`:""}</div>
  <div class="card"><h4>Conclusion</h4>${Object.entries(CONCL).map(([k,t])=>`<button class="concl c${k} ${V.concl===k?"on":""}" data-c="${k}">${t}</button>`).join("")}
@@ -680,81 +728,24 @@ async function buildVisitZip(){const root=baseName()+"/";const files=[];
   files.push({name:root+fn,data:new Uint8Array(await p.blob.arrayBuffer())});
     let of=null;if(p.orig){const oe=((p.otype||"image/jpeg").split("/")[1]||"jpg").replace("jpeg","jpg");of=fn.replace(/\.[^.]+$/,"")+"_original."+oe;files.push({name:root+of,data:new Uint8Array(await p.orig.arrayBuffer())})}
     meta.push({path:fn,seq:p.seq,item:p.item,inReport:p.inReport,caption:p.caption,type:p.type,w:p.w,h:p.h,ts:p.ts,orig:of,otype:p.otype,shapes:p.shapes})}
- const dm=[];for(const d of DOCS){if(d.kind==="link"){dm.push({kind:"link",name:d.name,url:d.url});continue}const fn="03_Documents/"+d.name;files.push({name:root+fn,data:new Uint8Array(await d.blob.arrayBuffer())});dm.push({path:fn,name:d.name,prot:!!d.prot})}
+ const dm=[];for(const d of DOCS){if(d.kind==="link"){dm.push({kind:"link",name:d.name,url:d.url});continue}const fn="03_Documents/"+d.name;files.push({name:root+fn,data:new Uint8Array(await d.blob.arrayBuffer())});dm.push({path:fn,name:d.name,prot:!!d.prot,ann:d.ann||null});
+    if(d.ann&&!d.prot){try{const lib=await loadPdfjs();const pd=await lib.getDocument({data:new Uint8Array(await d.blob.arrayBuffer())}).promise;
+     for(const n of Object.keys(d.ann)){const cv=await pageCanvas(pd,+n,2400,d.ann[n]);const b=await new Promise(r=>cv.toBlob(r,"image/jpeg",0.88));files.push({name:root+"03_Documents/Annotations/"+d.name.replace(/\.pdf$/i,"")+"_page"+n+".jpg",data:new Uint8Array(await b.arrayBuffer())})}
+     pd.destroy()}catch(e){}}}
    if(dm.some(d=>d.kind==="link"))files.push({name:root+"03_Documents/Liens_OneDrive.txt",data:dm.filter(d=>d.kind==="link").map(d=>d.name+"\r\n"+d.url).join("\r\n\r\n")});
  files.push({name:root+"04_Sauvegarde/Visite.json",data:JSON.stringify({app:"ISC-Etaiement",appVersion:APPV,visit:V,photos:meta,docs:dm},null,1)});
  return zipStore(files);
 }
 async function exportZip(){await shareOrSave(new Blob([await buildVisitZip()],{type:"application/zip"}),baseName()+".zip")}
-/* ===== Synchronisation par dossier OneDrive (V1.5.2) ===== */
-let SDB=null;
-function openSync(){return new Promise((res,rej)=>{const r=indexedDB.open("isc-sync",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>{SDB=r.result;res()};r.onerror=()=>rej(r.error)})}
-async function kvGet(k){if(!SDB)await openSync();return new Promise((res,rej)=>{const q=SDB.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
-async function kvSet(k,v){if(!SDB)await openSync();return new Promise((res,rej)=>{const t=SDB.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
 async function withVisit(id,fn){const sv=[V,PH,DOCS];try{V=(await getAll("visits")).find(v=>v.id===id);PH=(await getByVisit("photos",id)).sort((a,b)=>a.seq-b.seq);DOCS=await getByVisit("docs",id);return await fn()}finally{[V,PH,DOCS]=sv}}
-const syncName=v=>"ISC_Sync_"+(safeName(v.ident.chantier)||"visite")+"_"+v.id+".zip";
 const vTitle=v=>[v.ident.chantier||"Chantier ?",v.ident.zone,fmtDate(v.ident.date)].filter(Boolean).join(" · ");
-const fmtTs=s=>{try{return new Date(s).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch{return s}};
-function readZip(u8){const ents=unzipStore(u8);const js=ents.find(e=>/04_Sauvegarde\/Visite\.json$/.test(e.name));if(!js)throw new Error("pas une sauvegarde de visite");
- if(ents.some(e=>e.method!==0))throw new Error("archive recompressée");const root=js.name.replace(/04_Sauvegarde\/Visite\.json$/,"");return{ents,root,S:JSON.parse(new TextDecoder().decode(js.data))}}
-async function storeVisit(z){const{ents,root,S}=z;const v=S.visit;
- for(const p of await getByVisit("photos",v.id))await del("photos",p.id);for(const d of await getByVisit("docs",v.id))await del("docs",d.id);
- await put("visits",v);
- for(const m of S.photos){const e=ents.find(x=>x.name===root+m.path);if(!e)continue;const o={id:uid(),visitId:v.id,seq:m.seq,item:m.item,blob:new Blob([e.data],{type:m.type}),type:m.type,w:m.w,h:m.h,inReport:m.inReport,caption:m.caption,ts:m.ts};
-  const oe=m.orig&&ents.find(x=>x.name===root+m.orig);if(oe){o.orig=new Blob([oe.data],{type:m.otype||"image/jpeg"});o.otype=m.otype;o.shapes=m.shapes}await put("photos",o)}
- for(const m of S.docs){if(m.kind==="link"){await put("docs",{id:uid(),visitId:v.id,kind:"link",name:m.name,url:m.url});continue}const e=ents.find(x=>x.name===root+m.path);if(e)await put("docs",{id:uid(),visitId:v.id,name:m.name,prot:!!m.prot,blob:new Blob([e.data],{type:"application/pdf"})})}}
-/* L = version locale, R = version distante, b = date de la dernière synchro */
-function decide(L,R,b){if(!R)return L?"export":"none";if(!L)return"import";if(L.updated===R.updated)return"none";
- const lc=L.updated!==b,rc=R.updated!==b;if(lc&&rc)return"conflict";return rc?"import":"export"}
-function askConflict(L,R){const newer=L.updated>R.updated?"local":"distant";
- return confirm(`« ${vTitle(L)} » a été modifiée sur les deux appareils.\n\n• Cet appareil : ${fmtTs(L.updated)}\n• OneDrive : ${fmtTs(R.updated)}\n\nOK = garder la plus récente (${newer==="local"?"cet appareil":"OneDrive"}).\nAnnuler = ne rien changer pour cette visite.`)?(newer==="local"?"export":"import"):"skip"}
-const canDir=()=>"showDirectoryPicker"in window;
-async function getDir(pick){let dir=pick?null:await kvGet("dir");
- if(dir&&dir.requestPermission){let p=await dir.queryPermission({mode:"readwrite"});if(p!=="granted")p=await dir.requestPermission({mode:"readwrite"});if(p!=="granted")dir=null}
- if(!dir){dir=await showDirectoryPicker({id:"isc-sync",mode:"readwrite"});await kvSet("dir",dir)}return dir}
-async function syncFolder(pick){const dir=await getDir(pick);const base=(await kvGet("base"))||{};const locals=await getAll("visits");const remote={};const bad=[];
- for await(const[name,h]of dir.entries()){if(h.kind!=="file"||!/\.zip$/i.test(name))continue;
-  try{const z=readZip(new Uint8Array(await(await h.getFile()).arrayBuffer()));const id=z.S.visit.id;if(!remote[id]||remote[id].z.S.visit.updated<z.S.visit.updated)remote[id]={z,name}}catch(e){if(/^ISC_Sync_/i.test(name))bad.push(name)}}
- const r={imp:0,exp:0,skip:0};
- for(const id of new Set([...Object.keys(remote),...locals.map(v=>v.id)])){const L=locals.find(v=>v.id===id),R=remote[id];let act=decide(L,R&&R.z.S.visit,base[id]);
-  if(act==="conflict")act=askConflict(L,R.z.S.visit);
-  if(act==="import"){await storeVisit(R.z);base[id]=R.z.S.visit.updated;r.imp++}
-  else if(act==="export"){const u8=await withVisit(id,buildVisitZip);const fn=syncName(L);const fh=await dir.getFileHandle(fn,{create:true});const w=await fh.createWritable();await w.write(u8);await w.close();
-   if(R&&R.name!==fn){try{await dir.removeEntry(R.name)}catch{}}base[id]=L.updated;r.exp++}
-  else if(act==="skip")r.skip++;
-  else if(L)base[id]=L.updated}
- await kvSet("base",base);
- alert(`Synchronisation terminée (dossier « ${dir.name} »)\n\n📥 Visites mises à jour sur cet appareil : ${r.imp}\n📤 Visites envoyées vers le dossier : ${r.exp}`+(r.skip?`\n⏸ Conflits laissés en l'état : ${r.skip}`:"")+(bad.length?`\n⚠ Fichiers illisibles : ${bad.join(", ")}`:""))}
-async function sendChanged(all){const base=(await kvGet("base"))||{};const vs=(await getAll("visits")).filter(v=>all||base[v.id]!==v.updated);
- if(!vs.length){alert("Aucune visite modifiée depuis le dernier envoi.");return}
- const files=[];for(const v of vs){const u8=await withVisit(v.id,buildVisitZip);files.push(new File([u8],syncName(v),{type:"application/zip"}))}
- if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title:"Visites ISC"})}catch(e){if(e.name==="AbortError")return;throw e}if(!confirm("Les fichiers ont-ils bien été enregistrés dans le dossier OneDrive ?\n\nOK = oui, marquer comme envoyées\nAnnuler = non, je renverrai plus tard"))return}
- else for(const f of files){const u=URL.createObjectURL(f),a=document.createElement("a");a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
- vs.forEach(v=>base[v.id]=v.updated);await kvSet("base",base);flash(vs.length+" visite(s) envoyée(s)")}
-async function receiveFiles(list){const base=(await kvGet("base"))||{};const r={imp:0,same:0,newer:0,skip:0},bad=[];
- for(const f of list){let z;try{z=readZip(new Uint8Array(await f.arrayBuffer()))}catch(e){bad.push(f.name);continue}
-  const R=z.S.visit,L=(await getAll("visits")).find(v=>v.id===R.id);let act=decide(L,R,base[R.id]);
-  if(act==="conflict")act=askConflict(L,R);
-  if(act==="import"){await storeVisit(z);base[R.id]=R.updated;r.imp++}else if(act==="export")r.newer++;else if(act==="skip")r.skip++;else r.same++}
- await kvSet("base",base);
- alert(`Réception terminée\n\n📥 Visites mises à jour : ${r.imp}\n= Déjà à jour : ${r.same}`+(r.newer?`\n📱 Plus récentes sur cet appareil (non remplacées) : ${r.newer}`:"")+(r.skip?`\n⏸ Conflits laissés en l'état : ${r.skip}`:"")+(bad.length?`\n⚠ Fichiers ignorés : ${bad.join(", ")}`:""));home()}
-async function syncSheet(){const base=(await kvGet("base"))||{};const vs=await getAll("visits");const nmod=vs.filter(v=>base[v.id]!==v.updated).length;const dir=canDir()?await kvGet("dir"):null;
- const m=document.createElement("div");m.className="modal";
- m.innerHTML=`<div class="mbox"><div class="pad"><h4>Synchronisation OneDrive</h4>
- ${canDir()?`<p class="muted small">Choisissez une fois le dossier OneDrive synchronisé sur ce PC (ex. <b>OneDrive › ISC_Etaiement_Sync</b>). Le bouton compare les visites dans les deux sens et met tout à jour.</p>
-  <button class="btn primary big" id="syF" type="button">🔄 Synchroniser ${dir?`avec « ${esc(dir.name)} »`:"— choisir le dossier"}</button>
-  ${dir?`<button class="lnk" id="syP" type="button">Changer de dossier</button>`:""}<hr style="border:0;border-top:1px solid var(--line);margin:12px 0">`:""}
- <button class="btn ${canDir()?"ghost":"primary"} big" id="syS" type="button">📤 Envoyer vers OneDrive (${nmod} modifiée${nmod>1?"s":""})</button>
- <label class="btn ghost big">📥 Recevoir depuis OneDrive<input type="file" id="syR" accept=".zip,application/zip" multiple hidden></label>
- <p class="muted small">Envoyer : partagez vers OneDrive et choisissez le dossier de synchro. Recevoir : sélectionnez les fichiers <b>ISC_Sync_…zip</b> du dossier. Une visite plus récente n'est jamais remplacée par une plus ancienne ; en cas de modification des deux côtés, l'application vous demande quoi garder.</p>
- <button class="lnk" id="syA" type="button">Tout renvoyer (${vs.length} visite${vs.length>1?"s":""})</button>
- <button class="btn ghost" id="syX" type="button" style="margin-top:8px">Fermer</button></div></div>`;
- document.body.append(m);const close=()=>m.remove();$("#syX",m).onclick=close;m.onclick=e=>{if(e.target===m)close()};
- const go=fn=>()=>{close();run1(fn).then(()=>home())};
- if(canDir()){$("#syF",m).onclick=go(()=>syncFolder(false));const p=$("#syP",m);if(p)p.onclick=go(()=>syncFolder(true))}
- $("#syS",m).onclick=go(()=>sendChanged(false));$("#syA",m).onclick=go(()=>sendChanged(true));
- $("#syR",m).onchange=e=>{const fs=[...e.target.files];close();run1(()=>receiveFiles(fs))}}
-
+function saveLocal(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+function exportSheet(vs){const m=document.createElement("div");m.className="modal";
+ m.innerHTML=`<div class="mbox"><div class="pad"><h4>Exporter une visite</h4><p class="muted small">La visite complète (rapport, photos, annotations, documents, signature) est enregistrée en .zip sur cet appareil, dans Téléchargements. Elle se réimporte avec « Importer une visite ».</p>
+ ${vs.map(v=>`<button class="btn exv" type="button" data-id="${v.id}"><span>${esc(vTitle(v))}</span><span>📦</span></button>`).join("")||`<p class="muted">Aucune visite.</p>`}
+ <button class="btn ghost" id="exX" type="button">Fermer</button></div></div>`;
+ document.body.append(m);$("#exX",m).onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};
+ $$(".exv",m).forEach(b=>b.onclick=()=>{m.remove();run1(()=>withVisit(b.dataset.id,async()=>{saveLocal(new Blob([await buildVisitZip()],{type:"application/zip"}),baseName()+".zip");flash("Visite exportée")}))})}
 async function shareOrSave(blob,name){const f=new File([blob],name,{type:blob.type});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name});return}catch(e){if(e.name==="AbortError")return}}
  const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
@@ -767,10 +758,11 @@ async function importZip(file){if(!file)return;run1(async()=>{const ents=unzipSt
  await put("visits",v);
  for(const m of S.photos){const e=ents.find(x=>x.name===root+m.path);if(!e)continue;const o={id:uid(),visitId:v.id,seq:m.seq,item:m.item,blob:new Blob([e.data],{type:m.type}),type:m.type,w:m.w,h:m.h,inReport:m.inReport,caption:m.caption,ts:m.ts};
     const oe=m.orig&&ents.find(x=>x.name===root+m.orig);if(oe){o.orig=new Blob([oe.data],{type:m.otype||"image/jpeg"});o.otype=m.otype;o.shapes=m.shapes}await put("photos",o)}
- for(const m of S.docs){if(m.kind==="link"){await put("docs",{id:uid(),visitId:v.id,kind:"link",name:m.name,url:m.url});continue}const e=ents.find(x=>x.name===root+m.path);if(e)await put("docs",{id:uid(),visitId:v.id,name:m.name,prot:!!m.prot,blob:new Blob([e.data],{type:"application/pdf"})})}
+ for(const m of S.docs){if(m.kind==="link"){await put("docs",{id:uid(),visitId:v.id,kind:"link",name:m.name,url:m.url});continue}const e=ents.find(x=>x.name===root+m.path);if(e){const o={id:uid(),visitId:v.id,name:m.name,prot:!!m.prot,blob:new Blob([e.data],{type:"application/pdf"})};if(m.ann)o.ann=m.ann;await put("docs",o)}}
  flash("Visite importée");home()})}
 (async()=>{try{await openDB()}catch(e){document.body.innerHTML="<p style='padding:20px'>Stockage indisponible : "+esc(e.message)+"</p>";return}
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}
  if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+ try{indexedDB.deleteDatabase("isc-sync")}catch{}
  home()})();
 </script></body></html>
