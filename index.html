@@ -225,14 +225,12 @@ function band(t){SECN++;return para(run(String(SECN).padStart(2,"0")+"   ",{b:tr
 const lbl=(t,o={})=>run(t,{b:true,c:o.c||GREY,sz:o.sz||14,caps:true,sp:6,f:FT});
 const tick=(c,sz)=>run("✔",{f:FSY,b:true,c,sz:sz||18});
 function img(rid,id,wEmu,hEmu){return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${wEmu}" cy="${hEmu}"/><wp:docPr id="${id}" name="Image ${id}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${id}" name="img${id}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${wEmu}" cy="${hEmu}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`}
-/* choix multiples : sélection en bleu avec ✔, le reste en gris discret */
 const chips=(list,isOn,extra)=>list.map(t=>isOn(t)?tick(BLUE,16)+run(" "+t+(extra?extra(t):""),{b:true,c:BLUE}):run(t,{c:"9AA8BA"})).join(run("     ",{}));
 const RCOL={C:GREEN,NC:RED,SO:SLATE,NV:SLATE};
 function buildDocx(v,photos,logo,sig){SECN=0;
  const W=10466,EMU=635;const media=[],rels=[];let rid=10,pid=100;
  const addImg=(data,ext)=>{const r="rId"+(rid++);const fn=`image${rid}.${ext}`;media.push({name:"word/media/"+fn,data});rels.push(`<Relationship Id="${r}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${fn}"/>`);return r};
  const I=v.ident,B=[];
- /* En-tête */
  const lr=addImg(logo.data,"png");const lw=1500*EMU,lh=Math.round(lw*logo.h/logo.w);
  const meta=(l,val)=>para(lbl(l)+run("   "+(val||"—"),{b:true,sz:18}),{sa:40});
  B.push(table([2200,5266,3000],[row(
@@ -240,7 +238,6 @@ function buildDocx(v,photos,logo,sig){SECN=0;
   cell(para(run("FICHE DE CONTRÔLE",{b:true,c:BLUE,sz:34,f:FT}))+para(run("D'ÉTAIEMENT",{b:true,c:RED,sz:34,f:FT}),{sa:40})+para(run("Réception avant bétonnage – visite de site",{c:GREY,sz:17})),5266,{nob:true})+
   cell(meta("N° fiche",I.numFiche)+meta("Indice",I.indice)+meta("Date",fmtDate(I.date)),3000,{fill:SOFT,nob:true}),{h:1100})],{none:true}));
  B.push(para("",{bb:RED,bbw:12,sa:60}));
- /* Identification */
  const L=1900,Vw=3333,lab=t=>cell(para(lbl(t)),L,{fill:SOFT});
  const val=t=>para(run(t||"",{b:!!t}));
  const idr=(a,b,c,d)=>row(lab(a)+cell(val(b),Vw)+lab(c)+cell(val(d),Vw),{h:340});
@@ -249,14 +246,11 @@ function buildDocx(v,photos,logo,sig){SECN=0;
   idr("Niveau de dalle",I.niveau?I.niveau+" NGF":"","Épaisseur / hauteur",I.epaisseur?I.epaisseur+" cm":""),idr("Fournisseur matériel",I.fournisseur,"Entreprise de montage",I.monteur),
   row(lab("Type d'étaiement")+cell(para(chips(TYPES_ET,t=>I.types.includes(t),t=>t==="Autre"&&I.typeAutre?" : "+I.typeAutre:"")),W-L,{span:3}),{h:340}),
   row(lab("Type de visite")+cell(para(chips(TYPES_VIS,t=>I.visite===t)),W-L,{span:3}),{h:340})]));
- /* Documents */
  const DW=[2600,4066,900,2900];const th=(h,w,al)=>cell(para(run(h,{b:true,c:"FFFFFF",sz:15,caps:true,sp:6,f:FT}),{al}),w,{fill:BLUE});
  B.push(band("Documents de référence"),table(DW,[row(["Document","N° / Titre","Indice","Observation"].map((h,i)=>th(h,DW[i],i===2?"center":undefined)).join(""),{hdr:true}),
   ...v.docsRef.map(d=>row(cell(para(run(d.nom,{b:true,c:BLUE})),DW[0])+cell(para(run(d.num)),DW[1])+cell(para(run(d.ind),{al:"center"}),DW[2])+cell(para(run(d.obs,{c:GREY})),DW[3]),{h:320}))]));
- /* Points de contrôle */
- const leg=k=>run(" ",{})+run(" "+k+" ",{b:true,c:"FFFFFF",sz:14,f:FT});
  B.push(band("Points de contrôle"),para(lbl("Légende")+run("    ")+["C Conforme","NC Non conforme","SO Sans objet","NV Non vérifié"].map(t=>{const[k,...r]=t.split(" ");return tick(RCOL[k],15)+run(" "+k,{b:true,c:RCOL[k],sz:15,f:FT})+run(" "+r.join(" ")+"      ",{c:GREY,sz:15})}).join(""),{sa:100}));
- const CW=[620,5226,500,500,500,500,2620];
+ const CW=[560,4306,470,470,470,470,3720];
  const rows=[row(["N°","Point de contrôle","C","NC","SO","NV","Observations / photos"].map((h,i)=>th(h,CW[i],i>1&&i<6?"center":undefined)).join(""),{hdr:true,h:360})];
  const phRef=n=>photos.filter(p=>p.item===n).map(p=>p.file.replace(/\.jpg$/i,""));
  CHECKLIST.forEach((g,gi)=>{const its=v.items.filter(x=>x.g===gi&&!x.h);if(!its.length)return;
@@ -267,7 +261,6 @@ function buildDocx(v,photos,logo,sig){SECN=0;
     ["C","NC","SO","NV"].map((k,i)=>x.r===k?cell(para(tick("FFFFFF",18),{al:"center"}),CW[2+i],{fill:RCOL[k]}):cell(para(""),CW[2+i])).join("")+
     cell(para(obs),CW[6]),{cant:true,h:340}))})});
  B.push(table(CW,rows));
- /* Photos */
  B.push(band("Schémas / photos"));
  const sel=photos.filter(p=>p.inReport);
  if(!sel.length)B.push(table([W],[row(cell(para(run("Croquis / repérage des photos et des anomalies",{i:true,c:GREY,sz:16})),W,{va:"top",fill:SOFT}),{h:3400})]));
@@ -277,13 +270,11 @@ function buildDocx(v,photos,logo,sig){SECN=0;
    cs+=cell(para(img(r,pid++,Math.round(w),Math.round(h)),{al:"center",sb:60})+para(run(p.file.replace(/\.jpg$/i,""),{b:true,c:BLUE,sz:15,f:FT})+run((p.item?"  ·  point "+p.item:"")+(p.caption?"  ·  "+p.caption:""),{c:GREY,sz:15}),{al:"center",sb:40,sa:80}),cw,{va:"top",nob:true})}
    pr.push(row(cs,{cant:true}))}
   B.push(table([cw,cw],pr,{none:true}))}
- /* Conclusion */
  const CC={C:GREEN,CM:ORANGE,NC:RED};
  B.push(band("Conclusion"),table([W],Object.entries(CONCL).map(([k,t])=>{const[a,b]=t.split(" – ");const on=v.concl===k;
   return row(on?cell(para(tick("FFFFFF",20)+run("   "+a,{b:true,c:"FFFFFF",sz:19,f:FT})+run("  –  "+b,{c:"FFFFFF",sz:17})),W,{fill:CC[k]})
    :cell(para(run(a,{b:true,c:"9AA8BA",sz:17,f:FT})+run("  –  "+b,{c:"9AA8BA",sz:16})),W),{h:380})})));
  B.push(para(lbl("Commentaires"),{sb:160,sa:40}),table([W],[row(cell(para(run(v.comment||"",{})),W,{va:"top",fill:SOFT}),{h:700})]));
- /* Vérificateur */
  let sigRun="";if(sig){const sr=addImg(sig.data,"png");let sw=2.2*914400,sh=sw*sig.h/sig.w;const mh=0.8*914400;if(sh>mh){sh=mh;sw=sh*sig.w/sig.h}sigRun=img(sr,pid++,Math.round(sw),Math.round(sh))}
  B.push(para("",{sb:200}),table([3400,2200,4866],[row(
   cell(para(lbl("Vérificateur"),{sa:40})+para(run(v.verif.nom||"",{b:true,sz:19})),3400,{va:"top"})+
