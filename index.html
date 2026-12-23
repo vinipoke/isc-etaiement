@@ -260,7 +260,7 @@ if(typeof module!=="undefined")module.exports={CHECKLIST,newVisitData,zipStore,u
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const APPV="V1.5.1";
+const APPV="V1.5.2";
 let DB;
 function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open("isc-etaiement",1);
  r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore("visits",{keyPath:"id"});
@@ -283,6 +283,7 @@ async function home(){V=null;const vs=(await getAll("visits")).sort((a,b)=>b.upd
  $("#app").innerHTML=`<header class="top"><img src="${LOGO}" alt="ISC" class="logo"><div><div class="ttl">Contrôle d'étaiement</div><div class="sub">Fiche FO-ISC · ${APPV}</div></div></header>
  <main class="pad"><button class="btn primary big" id="new">＋ Nouvelle visite</button>
   <label class="btn big ghost">⇪ Importer une visite (.zip)<input type="file" id="imp" accept=".zip,application/zip" hidden></label>
+  <button class="btn big ghost" id="sync" type="button">🔄 Synchroniser (OneDrive)</button>
   <h3 class="h">Visites (${vs.length})</h3>
   ${vs.length?vs.map(v=>{const p=progress(v),s=STATUS[v.status]||STATUS.encours,I=v.ident;return `<div class="card visit" data-id="${v.id}">
    <div class="vrow"><b>${esc(I.chantier||"Chantier ?")}</b><span class="chip" style="background:${s[1]}">${s[0]}</span></div>
@@ -292,7 +293,7 @@ async function home(){V=null;const vs=(await getAll("visits")).sort((a,b)=>b.upd
    <div class="vrow"><button class="lnk dup" data-id="${v.id}">Dupliquer</button><button class="lnk red delv" data-id="${v.id}">Supprimer</button></div></div>`}).join(""):`<p class="muted">Aucune visite. Créez-en une avant de partir sur site.</p>`}
   <p class="muted small">${est}</p></main>`;
  $("#new").onclick=async()=>{const v=newVisitData();v.id=uid();await put("visits",v);openVisit(v.id,"infos")};
- $("#imp").onchange=e=>importZip(e.target.files[0]);
+ $("#imp").onchange=e=>importZip(e.target.files[0]);$("#sync").onclick=syncSheet;
  $$(".visit").forEach(c=>c.onclick=e=>{if(e.target.closest("button"))return;openVisit(c.dataset.id)});
  $$(".delv").forEach(b=>b.onclick=async()=>{if(!confirm("Supprimer définitivement cette visite, ses photos et ses documents ?"))return;const id=b.dataset.id;
   for(const p of await getByVisit("photos",id))await del("photos",p.id);for(const d of await getByVisit("docs",id))await del("docs",d.id);await del("visits",id);home()});
@@ -673,7 +674,7 @@ async function makeDocx(){const ph=[];for(const p of PH){const base={file:pname(
   if(p.inReport){const j=await toJpeg(p.blob);ph.push({...base,...j})}else ph.push(base)}
  const lg=await fetch(LOGO).then(r=>r.arrayBuffer());let sig=null;if(V.verif.sig){const sb=await fetch(V.verif.sig).then(r=>r.blob());const z=await imgSize(sb);sig={data:new Uint8Array(await sb.arrayBuffer()),w:z.w,h:z.h}}
    return buildDocx(V,ph,{data:new Uint8Array(lg),w:LOGO_W,h:LOGO_H},sig)}
-async function exportZip(){const root=baseName()+"/";const files=[];
+async function buildVisitZip(){const root=baseName()+"/";const files=[];
  files.push({name:root+"01_Rapport/"+baseName()+".docx",data:await makeDocx()});
  const meta=[];for(const p of PH){const ext=(p.type.split("/")[1]||"jpg").replace("jpeg","jpg");const fn=(p.inReport?"02_Photographies/Photos_rapport/":"02_Photographies/Autres_photos/")+pname(p)+"."+ext;
   files.push({name:root+fn,data:new Uint8Array(await p.blob.arrayBuffer())});
@@ -682,8 +683,78 @@ async function exportZip(){const root=baseName()+"/";const files=[];
  const dm=[];for(const d of DOCS){if(d.kind==="link"){dm.push({kind:"link",name:d.name,url:d.url});continue}const fn="03_Documents/"+d.name;files.push({name:root+fn,data:new Uint8Array(await d.blob.arrayBuffer())});dm.push({path:fn,name:d.name,prot:!!d.prot})}
    if(dm.some(d=>d.kind==="link"))files.push({name:root+"03_Documents/Liens_OneDrive.txt",data:dm.filter(d=>d.kind==="link").map(d=>d.name+"\r\n"+d.url).join("\r\n\r\n")});
  files.push({name:root+"04_Sauvegarde/Visite.json",data:JSON.stringify({app:"ISC-Etaiement",appVersion:APPV,visit:V,photos:meta,docs:dm},null,1)});
- await shareOrSave(new Blob([zipStore(files)],{type:"application/zip"}),baseName()+".zip");
+ return zipStore(files);
 }
+async function exportZip(){await shareOrSave(new Blob([await buildVisitZip()],{type:"application/zip"}),baseName()+".zip")}
+/* ===== Synchronisation par dossier OneDrive (V1.5.2) ===== */
+let SDB=null;
+function openSync(){return new Promise((res,rej)=>{const r=indexedDB.open("isc-sync",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>{SDB=r.result;res()};r.onerror=()=>rej(r.error)})}
+async function kvGet(k){if(!SDB)await openSync();return new Promise((res,rej)=>{const q=SDB.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function kvSet(k,v){if(!SDB)await openSync();return new Promise((res,rej)=>{const t=SDB.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+async function withVisit(id,fn){const sv=[V,PH,DOCS];try{V=(await getAll("visits")).find(v=>v.id===id);PH=(await getByVisit("photos",id)).sort((a,b)=>a.seq-b.seq);DOCS=await getByVisit("docs",id);return await fn()}finally{[V,PH,DOCS]=sv}}
+const syncName=v=>"ISC_Sync_"+(safeName(v.ident.chantier)||"visite")+"_"+v.id+".zip";
+const vTitle=v=>[v.ident.chantier||"Chantier ?",v.ident.zone,fmtDate(v.ident.date)].filter(Boolean).join(" · ");
+const fmtTs=s=>{try{return new Date(s).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch{return s}};
+function readZip(u8){const ents=unzipStore(u8);const js=ents.find(e=>/04_Sauvegarde\/Visite\.json$/.test(e.name));if(!js)throw new Error("pas une sauvegarde de visite");
+ if(ents.some(e=>e.method!==0))throw new Error("archive recompressée");const root=js.name.replace(/04_Sauvegarde\/Visite\.json$/,"");return{ents,root,S:JSON.parse(new TextDecoder().decode(js.data))}}
+async function storeVisit(z){const{ents,root,S}=z;const v=S.visit;
+ for(const p of await getByVisit("photos",v.id))await del("photos",p.id);for(const d of await getByVisit("docs",v.id))await del("docs",d.id);
+ await put("visits",v);
+ for(const m of S.photos){const e=ents.find(x=>x.name===root+m.path);if(!e)continue;const o={id:uid(),visitId:v.id,seq:m.seq,item:m.item,blob:new Blob([e.data],{type:m.type}),type:m.type,w:m.w,h:m.h,inReport:m.inReport,caption:m.caption,ts:m.ts};
+  const oe=m.orig&&ents.find(x=>x.name===root+m.orig);if(oe){o.orig=new Blob([oe.data],{type:m.otype||"image/jpeg"});o.otype=m.otype;o.shapes=m.shapes}await put("photos",o)}
+ for(const m of S.docs){if(m.kind==="link"){await put("docs",{id:uid(),visitId:v.id,kind:"link",name:m.name,url:m.url});continue}const e=ents.find(x=>x.name===root+m.path);if(e)await put("docs",{id:uid(),visitId:v.id,name:m.name,prot:!!m.prot,blob:new Blob([e.data],{type:"application/pdf"})})}}
+/* L = version locale, R = version distante, b = date de la dernière synchro */
+function decide(L,R,b){if(!R)return L?"export":"none";if(!L)return"import";if(L.updated===R.updated)return"none";
+ const lc=L.updated!==b,rc=R.updated!==b;if(lc&&rc)return"conflict";return rc?"import":"export"}
+function askConflict(L,R){const newer=L.updated>R.updated?"local":"distant";
+ return confirm(`« ${vTitle(L)} » a été modifiée sur les deux appareils.\n\n• Cet appareil : ${fmtTs(L.updated)}\n• OneDrive : ${fmtTs(R.updated)}\n\nOK = garder la plus récente (${newer==="local"?"cet appareil":"OneDrive"}).\nAnnuler = ne rien changer pour cette visite.`)?(newer==="local"?"export":"import"):"skip"}
+const canDir=()=>"showDirectoryPicker"in window;
+async function getDir(pick){let dir=pick?null:await kvGet("dir");
+ if(dir&&dir.requestPermission){let p=await dir.queryPermission({mode:"readwrite"});if(p!=="granted")p=await dir.requestPermission({mode:"readwrite"});if(p!=="granted")dir=null}
+ if(!dir){dir=await showDirectoryPicker({id:"isc-sync",mode:"readwrite"});await kvSet("dir",dir)}return dir}
+async function syncFolder(pick){const dir=await getDir(pick);const base=(await kvGet("base"))||{};const locals=await getAll("visits");const remote={};const bad=[];
+ for await(const[name,h]of dir.entries()){if(h.kind!=="file"||!/\.zip$/i.test(name))continue;
+  try{const z=readZip(new Uint8Array(await(await h.getFile()).arrayBuffer()));const id=z.S.visit.id;if(!remote[id]||remote[id].z.S.visit.updated<z.S.visit.updated)remote[id]={z,name}}catch(e){if(/^ISC_Sync_/i.test(name))bad.push(name)}}
+ const r={imp:0,exp:0,skip:0};
+ for(const id of new Set([...Object.keys(remote),...locals.map(v=>v.id)])){const L=locals.find(v=>v.id===id),R=remote[id];let act=decide(L,R&&R.z.S.visit,base[id]);
+  if(act==="conflict")act=askConflict(L,R.z.S.visit);
+  if(act==="import"){await storeVisit(R.z);base[id]=R.z.S.visit.updated;r.imp++}
+  else if(act==="export"){const u8=await withVisit(id,buildVisitZip);const fn=syncName(L);const fh=await dir.getFileHandle(fn,{create:true});const w=await fh.createWritable();await w.write(u8);await w.close();
+   if(R&&R.name!==fn){try{await dir.removeEntry(R.name)}catch{}}base[id]=L.updated;r.exp++}
+  else if(act==="skip")r.skip++;
+  else if(L)base[id]=L.updated}
+ await kvSet("base",base);
+ alert(`Synchronisation terminée (dossier « ${dir.name} »)\n\n📥 Visites mises à jour sur cet appareil : ${r.imp}\n📤 Visites envoyées vers le dossier : ${r.exp}`+(r.skip?`\n⏸ Conflits laissés en l'état : ${r.skip}`:"")+(bad.length?`\n⚠ Fichiers illisibles : ${bad.join(", ")}`:""))}
+async function sendChanged(all){const base=(await kvGet("base"))||{};const vs=(await getAll("visits")).filter(v=>all||base[v.id]!==v.updated);
+ if(!vs.length){alert("Aucune visite modifiée depuis le dernier envoi.");return}
+ const files=[];for(const v of vs){const u8=await withVisit(v.id,buildVisitZip);files.push(new File([u8],syncName(v),{type:"application/zip"}))}
+ if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title:"Visites ISC"})}catch(e){if(e.name==="AbortError")return;throw e}if(!confirm("Les fichiers ont-ils bien été enregistrés dans le dossier OneDrive ?\n\nOK = oui, marquer comme envoyées\nAnnuler = non, je renverrai plus tard"))return}
+ else for(const f of files){const u=URL.createObjectURL(f),a=document.createElement("a");a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+ vs.forEach(v=>base[v.id]=v.updated);await kvSet("base",base);flash(vs.length+" visite(s) envoyée(s)")}
+async function receiveFiles(list){const base=(await kvGet("base"))||{};const r={imp:0,same:0,newer:0,skip:0},bad=[];
+ for(const f of list){let z;try{z=readZip(new Uint8Array(await f.arrayBuffer()))}catch(e){bad.push(f.name);continue}
+  const R=z.S.visit,L=(await getAll("visits")).find(v=>v.id===R.id);let act=decide(L,R,base[R.id]);
+  if(act==="conflict")act=askConflict(L,R);
+  if(act==="import"){await storeVisit(z);base[R.id]=R.updated;r.imp++}else if(act==="export")r.newer++;else if(act==="skip")r.skip++;else r.same++}
+ await kvSet("base",base);
+ alert(`Réception terminée\n\n📥 Visites mises à jour : ${r.imp}\n= Déjà à jour : ${r.same}`+(r.newer?`\n📱 Plus récentes sur cet appareil (non remplacées) : ${r.newer}`:"")+(r.skip?`\n⏸ Conflits laissés en l'état : ${r.skip}`:"")+(bad.length?`\n⚠ Fichiers ignorés : ${bad.join(", ")}`:""));home()}
+async function syncSheet(){const base=(await kvGet("base"))||{};const vs=await getAll("visits");const nmod=vs.filter(v=>base[v.id]!==v.updated).length;const dir=canDir()?await kvGet("dir"):null;
+ const m=document.createElement("div");m.className="modal";
+ m.innerHTML=`<div class="mbox"><div class="pad"><h4>Synchronisation OneDrive</h4>
+ ${canDir()?`<p class="muted small">Choisissez une fois le dossier OneDrive synchronisé sur ce PC (ex. <b>OneDrive › ISC_Etaiement_Sync</b>). Le bouton compare les visites dans les deux sens et met tout à jour.</p>
+  <button class="btn primary big" id="syF" type="button">🔄 Synchroniser ${dir?`avec « ${esc(dir.name)} »`:"— choisir le dossier"}</button>
+  ${dir?`<button class="lnk" id="syP" type="button">Changer de dossier</button>`:""}<hr style="border:0;border-top:1px solid var(--line);margin:12px 0">`:""}
+ <button class="btn ${canDir()?"ghost":"primary"} big" id="syS" type="button">📤 Envoyer vers OneDrive (${nmod} modifiée${nmod>1?"s":""})</button>
+ <label class="btn ghost big">📥 Recevoir depuis OneDrive<input type="file" id="syR" accept=".zip,application/zip" multiple hidden></label>
+ <p class="muted small">Envoyer : partagez vers OneDrive et choisissez le dossier de synchro. Recevoir : sélectionnez les fichiers <b>ISC_Sync_…zip</b> du dossier. Une visite plus récente n'est jamais remplacée par une plus ancienne ; en cas de modification des deux côtés, l'application vous demande quoi garder.</p>
+ <button class="lnk" id="syA" type="button">Tout renvoyer (${vs.length} visite${vs.length>1?"s":""})</button>
+ <button class="btn ghost" id="syX" type="button" style="margin-top:8px">Fermer</button></div></div>`;
+ document.body.append(m);const close=()=>m.remove();$("#syX",m).onclick=close;m.onclick=e=>{if(e.target===m)close()};
+ const go=fn=>()=>{close();run1(fn).then(()=>home())};
+ if(canDir()){$("#syF",m).onclick=go(()=>syncFolder(false));const p=$("#syP",m);if(p)p.onclick=go(()=>syncFolder(true))}
+ $("#syS",m).onclick=go(()=>sendChanged(false));$("#syA",m).onclick=go(()=>sendChanged(true));
+ $("#syR",m).onchange=e=>{const fs=[...e.target.files];close();run1(()=>receiveFiles(fs))}}
+
 async function shareOrSave(blob,name){const f=new File([blob],name,{type:blob.type});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name});return}catch(e){if(e.name==="AbortError")return}}
  const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
